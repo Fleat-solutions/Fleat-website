@@ -400,22 +400,28 @@ body.menu-open .mobile-menu { transform: none; opacity: 1; visibility: visible; 
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; opacity: .62; }
 .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(10,10,12,.94) 0%, rgba(10,10,12,.86) 38%, rgba(10,10,12,.58) 68%, rgba(10,10,12,.34) 100%); }
 /* Hero nocturne pleine largeur, texte à gauche */
-.hero-night { display: flex; align-items: center; min-height: min(80vh, 760px); padding: clamp(96px,10vw,132px) 0 clamp(72px,7vw,100px); }
 .hero-night .hero-photo img { opacity: .92; object-position: 50% 58%; }
 .hero-night .hero-photo::after { background: linear-gradient(94deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.82) 30%, rgba(0,0,0,.55) 56%, rgba(0,0,0,.2) 86%, rgba(0,0,0,.1) 100%), linear-gradient(0deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 46%); }
 .hero-night .hero-grid-bg { opacity: .22; }
 .hero-copy { max-width: 660px; }
 .hero-copy .display { text-wrap: balance; }
 .hero-sectors { margin-top: clamp(40px,5vw,56px); }
-/* Accueil desktop : la hauteur du hero se déduit de l'écran.
-   Hauteur visible sous le header, moins la portion de la section suivante qui doit rester visible
-   (marge haute + titre SEO + eyebrow + première ligne du h2, soit 172px mesurés).
-   Si l'écran est trop court, le contenu du hero impose sa propre hauteur. */
-:root { --header-h: 73px; --home-next-pad: clamp(64px,6vw,88px); --home-peek: calc(var(--home-next-pad) + 172px); }
-.hero-home { min-height: calc(100vh - var(--header-h) - var(--home-peek)); min-height: calc(100svh - var(--header-h) - var(--home-peek)); padding: clamp(72px,7vw,96px) 0 clamp(64px,6vw,84px); }
+/* Gabarit unique : tous les heros du site ont la même hauteur sur un écran donné.
+   Ordinateur : la hauteur se déduit de l'écran. Hauteur visible sous le header,
+   moins la portion de la section suivante qui doit rester visible (--hero-peek :
+   marge haute + titre SEO + eyebrow + première ligne du h2, soit 172px mesurés sur l'accueil).
+   Elle est bornée par --hero-min et --hero-max. Le texte est centré verticalement.
+   --hero-min couvre le hero le plus chargé (cas d'usage, pages secteurs) avec ses marges :
+   en dessous, les hauteurs divergeraient d'une page à l'autre.
+   Mobile : la hauteur suit le texte, avec les mêmes marges sur toutes les pages.
+   Ne pas remettre de padding ni de min-height en dur sur un hero dans une page. */
+:root { --header-h: 73px; --home-next-pad: clamp(64px,6vw,88px); --hero-peek: calc(var(--home-next-pad) + 172px); --hero-min: 540px; --hero-max: 760px; --hero-pad: 56px; }
+.hero { display: flex; align-items: center; padding-block: clamp(76px,11vw,100px) clamp(48px,7vw,64px); }
+@media (min-width: 901px) {
+  .hero { min-height: clamp(var(--hero-min), calc(100vh - var(--header-h) - var(--hero-peek)), var(--hero-max)); min-height: clamp(var(--hero-min), calc(100svh - var(--header-h) - var(--hero-peek)), var(--hero-max)); padding-block: var(--hero-pad); }
+}
 .hero-home + .section { padding-top: var(--home-next-pad); }
 @media (max-width: 900px) {
-  .hero-night { min-height: 0; padding: clamp(76px,11vw,100px) 0 clamp(48px,7vw,64px); }
   .hero-night .hero-photo img { object-position: 50% 52%; }
   .hero-night .hero-photo::after { background: linear-gradient(180deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.8) 46%, rgba(0,0,0,.92) 100%); }
   .hero-copy { max-width: none; }
