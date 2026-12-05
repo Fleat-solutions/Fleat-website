@@ -53,3 +53,35 @@ jobs:
         run: node scripts/check-links.mjs
       - name: Validation HTML
         run: npx --yes html-validate@9 ./*.html
+
+  # Contrôle final exigé par les règles de l'organisation avant toute fusion.
+  # Vert seulement si les contrôles précédents ont réussi.
+  # Hors PR, « Flux de branches » ne tourne pas : ce cas est accepté.
+  # if: always() est indispensable : un job sauté compterait comme réussi.
+  ci-ok:
+    name: CI OK
+    if: always()
+    needs: [flux-branches, qualite]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier les contrôles précédents
+        env:
+          EVENT: ${{ github.event_name }}
+          FLUX: ${{ needs.flux-branches.result }}
+          QUALITE: ${{ needs.qualite.result }}
+        run: |
+          echo "Flux de branches : $FLUX"
+          echo "Qualité du site : $QUALITE"
+          if [ "$QUALITE" != "success" ]; then
+            echo "::error::Qualité du site n'a pas réussi ($QUALITE)."
+            exit 1
+          fi
+          if [ "$EVENT" = "pull_request" ] && [ "$FLUX" != "success" ]; then
+            echo "::error::Flux de branches n'a pas réussi ($FLUX)."
+            exit 1
+          fi
+          if [ "$FLUX" != "success" ] && [ "$FLUX" != "skipped" ]; then
+            echo "::error::Flux de branches n'a pas réussi ($FLUX)."
+            exit 1
+          fi
+          echo "CI OK"
