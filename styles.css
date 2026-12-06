@@ -414,11 +414,14 @@ body.menu-open .mobile-menu { transform: none; opacity: 1; visibility: visible; 
    en dessous, les hauteurs divergeraient d'une page à l'autre.
    --hero-max évite un hero démesuré sur les très grands écrans.
    Mobile : la hauteur suit le texte, avec les mêmes marges sur toutes les pages.
+   Exception : les pages formulaire (contact, rappel) portent .hero-compact. Hauteur fixe et basse
+   (--hero-compact), pour que le formulaire apparaisse dès l'arrivée sur la page.
    Ne pas remettre de padding ni de min-height en dur sur un hero dans une page. */
-:root { --header-h: 73px; --home-next-pad: clamp(64px,6vw,88px); --hero-peek: 48px; --hero-min: 540px; --hero-max: 900px; --hero-pad: 56px; }
+:root { --header-h: 73px; --home-next-pad: clamp(64px,6vw,88px); --hero-peek: 48px; --hero-min: 540px; --hero-max: 900px; --hero-pad: 56px; --hero-compact: 340px; }
 .hero { display: flex; align-items: center; padding-block: clamp(76px,11vw,100px) clamp(48px,7vw,64px); }
 @media (min-width: 901px) {
   .hero { min-height: clamp(var(--hero-min), calc(100vh - var(--header-h) - var(--hero-peek)), var(--hero-max)); min-height: clamp(var(--hero-min), calc(100svh - var(--header-h) - var(--hero-peek)), var(--hero-max)); padding-block: var(--hero-pad); }
+  .hero.hero-compact { min-height: var(--hero-compact); }
 }
 .hero-home + .section { padding-top: var(--home-next-pad); }
 @media (max-width: 900px) {
