@@ -163,6 +163,7 @@ p.display { font-family: var(--f-display); font-weight: 700; color: var(--ink); 
 
 .section-head { max-width: 740px; }
 .section-head .h2 { margin-top: 16px; }
+.section-head > .h2:first-child { margin-top: 0; }
 .section-head .lead { margin-top: 18px; }
 
 /* ============================================================
