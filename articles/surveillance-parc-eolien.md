@@ -17,14 +17,14 @@ faq:
   - question: "Une station suffit-elle pour tout un parc ?"
     reponse: "Cela dépend de l'écart entre les éoliennes. À 8 m/s, une charge permet une ronde d'environ 10 km, arrêts compris. Un parc plus étendu demande plusieurs vols ou une seconde station."
 sources:
-  - "[Arrêté du 26 août 2011 relatif aux installations de production d'électricité utilisant l'énergie mécanique du vent au sein d'une installation soumise à autorisation](https://aida.ineris.fr/node/34919), articles 13 et 23, version consolidée (AIDA, INERIS)."
-  - "Ministère de la Transition écologique, « [Éolien terrestre](https://www.ecologie.gouv.fr/politiques-publiques/eolien-terrestre) »."
-  - "BARPI, fiche ARIA n° 59926, « [Intrusion et vol de matériel dans un parc éolien](https://www.aria.developpement-durable.gouv.fr/accident/59926/) », Joncels (Hérault), octobre 2022."
-  - "BARPI, fiche ARIA n° 65138, « [Départ de feu volontaire sur 3 éoliennes](https://www.aria.developpement-durable.gouv.fr/accident/65138/) », Roussas (Drôme), septembre 2025."
-  - "BARPI, fiche ARIA n° 66205, « [Endommagement d'une éolienne à la suite d'un acte de malveillance](https://www.aria.developpement-durable.gouv.fr/accident/66205/) », Le Mené (Côtes-d'Armor), décembre 2025."
-  - "BARPI, fiche ARIA n° 52641, « [Incendie d'éolienne propagé à la végétation](https://www.aria.developpement-durable.gouv.fr/accident/52641/) », Sauveterre (Tarn), septembre 2018."
-  - "BARPI, fiche ARIA n° 42909, « [Malveillance sur éolienne](https://www.aria.developpement-durable.gouv.fr/accident/42909/) », Roquetaillade-et-Conilhac (Aude), novembre 2006."
-  - "BARPI, fiche ARIA n° 43630, « [Feu d'éolienne](https://www.aria.developpement-durable.gouv.fr/accident/43630/) », Euvy (Marne), mars 2013."
+  - "Arrêté du 26 août 2011 relatif aux installations de production d'électricité utilisant l'énergie mécanique du vent au sein d'une installation soumise à autorisation, articles 13 et 23, version consolidée (AIDA, INERIS)."
+  - "Ministère de la Transition écologique, « Éolien terrestre »."
+  - "BARPI, fiche ARIA n° 59926, « Intrusion et vol de matériel dans un parc éolien », Joncels (Hérault), octobre 2022."
+  - "BARPI, fiche ARIA n° 65138, « Départ de feu volontaire sur 3 éoliennes », Roussas (Drôme), septembre 2025."
+  - "BARPI, fiche ARIA n° 66205, « Endommagement d'une éolienne à la suite d'un acte de malveillance », Le Mené (Côtes-d'Armor), décembre 2025."
+  - "BARPI, fiche ARIA n° 52641, « Incendie d'éolienne propagé à la végétation », Sauveterre (Tarn), septembre 2018."
+  - "BARPI, fiche ARIA n° 42909, « Malveillance sur éolienne », Roquetaillade-et-Conilhac (Aude), novembre 2006."
+  - "BARPI, fiche ARIA n° 43630, « Feu d'éolienne », Euvy (Marne), mars 2013."
 ---
 
 ## Ce qui arrive la nuit sur un parc éolien

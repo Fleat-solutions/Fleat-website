@@ -17,11 +17,11 @@ faq:
   - question: "Le drone peut-il voler au-dessus d'un feu ?"
     reponse: "Il vole bien plus haut que les flammes. Il peut aussi se placer de côté pour filmer la zone en biais."
 sources:
-  - "BARPI, « [Centres de tri, transit, regroupement de déchets non dangereux : passage au crible du risque incendie](https://www.aria.developpement-durable.gouv.fr/wp-content/uploads/2026/01/Flash_ARIA_TTR_DND_NF.pdf) », Flash ARIA, décembre 2025."
-  - "[Arrêté du 22 décembre 2023 relatif à la prévention du risque d'incendie au sein des installations soumises à autorisation](https://aida.ineris.fr/reglementation/arrete-221223-relatif-a-prevention-risque-dincendie-sein-installations-soumises-a), articles 3 et 4, version consolidée (AIDA, INERIS)."
-  - "Ministère de la Transition écologique, [présentation des arrêtés visant à lutter contre les accidents dans le secteur des déchets](https://www.ecologie.gouv.fr/sites/default/files/documents/251015_pr%C3%A9sentation%20exhaustive%20arr%C3%AAt%C3%A9%20accidento%20publique_0.pdf), octobre 2025."
-  - "Ministère de la Transition écologique, [FAQ sur les arrêtés relatifs à la lutte contre les accidents dans le secteur des déchets](https://www.ecologie.gouv.fr/sites/default/files/documents/20251017%20FAQ%20Arr%C3%AAt%C3%A9s%20lutte%20contre%20les%20accidents.pdf), octobre 2025."
-  - "Ministère de la Transition écologique, « [Lutte contre les accidents dans le secteur des déchets](https://www.ecologie.gouv.fr/politiques-publiques/lutte-contre-accidents-secteur-dechets) », octobre 2025."
+  - "BARPI, « Centres de tri, transit, regroupement de déchets non dangereux : passage au crible du risque incendie », Flash ARIA, décembre 2025."
+  - "Arrêté du 22 décembre 2023 relatif à la prévention du risque d'incendie au sein des installations soumises à autorisation, articles 3 et 4, version consolidée (AIDA, INERIS)."
+  - "Ministère de la Transition écologique, présentation des arrêtés visant à lutter contre les accidents dans le secteur des déchets, octobre 2025."
+  - "Ministère de la Transition écologique, FAQ sur les arrêtés relatifs à la lutte contre les accidents dans le secteur des déchets, octobre 2025."
+  - "Ministère de la Transition écologique, « Lutte contre les accidents dans le secteur des déchets », octobre 2025."
 ---
 
 ## Ce que demandent les arrêtés depuis 2026
