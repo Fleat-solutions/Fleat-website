@@ -27,6 +27,7 @@ function typo(html) {
         .replace(/« /g, '« ')
         .replace(/(\d) (h|min|minutes|heures|M€|k€|€|km|m)(?![\wÀ-ÿ])/g, '$1 $2')
         .replace(/(\d h) (\d)/g, '$1 $2')
+        .replace(/(\d) (\d{3})(?!\d)/g, '$1 $2')
         .replace(/\b1er\b/g, '1<sup>er</sup>')
         .replace(/([\wÀ-ÿ]+-(?:t-)?(?:il|elle|ils|elles|on))(?![\wÀ-ÿ])/gi, '<span class="nw">$1</span>');
     })
