@@ -3,13 +3,12 @@ titre: "Détection incendie sur un site de déchets : ce qu'exigent les arrêté
 titre_seo: "Détection incendie des sites de déchets : les arrêtés de 2026 · FLEAT"
 description: "Depuis 2026, une alerte incendie sur un site de déchets vide doit être confirmée à distance. Ce que disent les arrêtés, et le rôle des caméras fixes et du drone."
 chapo: "Depuis le 1er janvier 2026, quand un site de tri ou de traitement de déchets est vide, une alerte incendie doit en principe être confirmée à distance, en image. Une caméra fixe surveille sa zone en continu ; un drone va voir d'en haut ce qu'elle signale et ce qu'elle ne voit pas."
-date: 2026-12-10
+date: 2026-12-11
 categorie: "Recyclage et déchets"
 secteur: "/surveillance-drone-recyclage"
 image: "ferraille-quai"
 image_alt: "Vue aérienne d'un site de recyclage de ferraille au bord de l'eau, avec plusieurs tas de métaux et des engins."
 auteur: "fondateur"
-brouillon: true
 faq:
   - question: "Un drone suffit-il pour respecter les arrêtés ?"
     reponse: "Non. Les arrêtés imposent une détection automatique, que le drone ne remplace pas. Pour la confirmation à distance, ils ne désignent aucun matériel : l'exploitant choisit un système adapté à son site, sous sa responsabilité."

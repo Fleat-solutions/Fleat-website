@@ -9,7 +9,6 @@ secteur: "/surveillance-drone-energie"
 image: "eolienne-brouillard"
 image_alt: "Une éolienne dont le mât disparaît dans le brouillard, les pales au-dessus de la couche."
 auteur: "fondateur"
-brouillon: true
 faq:
   - question: "Le drone peut-il voler par vent fort ?"
     reponse: "Jusqu'à 12 m/s. Au-delà, il reste dans sa station. La console affiche les conditions de vol à la station : l'opérateur sait avant de lancer un vol si le drone peut partir."
