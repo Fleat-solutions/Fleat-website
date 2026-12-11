@@ -11,3 +11,4 @@
 - Une page renseigne son titre, sa description, son adresse et son entrée de menu dans son en-tête YAML, pas dans le HTML.
 - Les liens et chemins des includes sont absolus (`/assets/...`, `/styles.css`) : ils doivent marcher depuis une page placée dans un sous-dossier.
 - Un fichier servi tel quel (image, CSS, JS) à la racine se déclare dans `eleventy.config.js`, sinon il n'est pas publié.
+- Un article est un fichier Markdown de `articles/`, mis en page par `_includes/article.njk`. Les règles de rédaction s'y appliquent aussi. `brouillon: true` le garde hors de la production ; la marche à suivre est dans le README (« Écrire un article »).

@@ -26,6 +26,7 @@ Le site est assemblé par [Eleventy](https://www.11ty.dev) : chaque page reste u
 | `_includes/en-tete.njk` | Lien d'évitement, menu principal, menu mobile | toutes les pages |
 | `_includes/pied.njk` | Pied de page, bandeau cookies, scripts communs | toutes les pages |
 | `_includes/bandeau-etude.njk` | Appel final « Étudier mon site » | pages secteur |
+| `_includes/article.njk` | Modèle d'un article : en-tête, sommaire, sources, auteur, « À lire aussi » | articles |
 
 Chaque page commence par un en-tête qui renseigne ces parties :
 
@@ -45,6 +46,50 @@ menu: "secteurs"
 
 Changer le menu ou le pied de page se fait dans `_includes/`, jamais dans une page. `npm run build` écrit le site dans `_site/` (non versionné), c'est ce dossier que Vercel publie.
 
+## Écrire un article
+
+Un article est un fichier Markdown dans `articles/`. Son nom donne son adresse : `articles/mon-sujet.md` est publié à `/articles/mon-sujet`. La page `/articles`, le menu, le pied de page et le sitemap se remplissent seuls.
+
+```yaml
+---
+titre: "Titre affiché sur la page"
+titre_seo: "Titre de l'onglet et de Google · FLEAT"
+description: "Résumé de 150 caractères environ, pour Google et le partage."
+chapo: "Deux ou trois phrases sous le titre."
+date: 2027-01-15
+categorie: "Énergie"
+secteur: "/surveillance-drone-energie"
+image: "eolienne-brouillard"
+image_alt: "Ce que montre la photo."
+auteur: "fondateur"
+brouillon: true
+faq:
+  - question: "…"
+    reponse: "…"
+sources:
+  - "Éditeur, « [Titre du document](https://…) », mois année."
+---
+
+## Première partie
+
+Texte en Markdown.
+```
+
+- `image` : nom d'une photo de `assets/photos/`, sans la largeur. Chaque largeur (`<nom>-640.webp`, `<nom>-1024.webp`…) est utilisée.
+- `secteur` : page secteur proposée en fin d'article.
+- `auteur` : clé de `_data/auteurs.json` (nom, fonction, phrase de présentation, initiales).
+- `faq` et `sources` : facultatifs. Les questions alimentent aussi le balisage FAQ pour Google.
+- Image de partage (LinkedIn) : `assets/partage/<nom-du-fichier>.jpg`, en 1200×630. Sans elle, l'image de partage du site est utilisée.
+- Chaque `##` devient une entrée du sommaire. La durée de lecture est calculée.
+
+### Brouillon et publication
+
+- `brouillon: true` : l'article apparaît sur les previews Vercel (branches `dev`, `staging` et les PR) et en local (`npm start`), avec un bandeau « Brouillon ». En production, il n'existe pas : ni page, ni menu, ni sitemap.
+- Publier : retirer la ligne `brouillon`, mettre la date du jour dans `date`, puis passer par `staging` et `main` comme le reste du site.
+- Le build refuse de publier un article ou un auteur qui contient encore un texte à remplacer (`[Votre …]`).
+- Tant qu'aucun article n'est publié, l'entrée « Articles » n'apparaît ni dans le menu ni dans le pied de page.
+- Voir les brouillons dans un build local : `BROUILLONS=1 npm run build`.
+
 ## Structure du projet
 
 ```
@@ -61,14 +106,17 @@ Fleat-website/
 ├── mentions-legales.html
 ├── confidentialite.html
 ├── 404.html
-├── _includes/               # Parties communes (en-tête, pied, <head>, bandeau)
+├── articles/               # Articles en Markdown et page /articles (index.njk)
+├── _includes/               # Parties communes (en-tête, pied, <head>, bandeau) et modèle d'article
+├── _data/                   # Auteurs des articles, pages secteur proposées en fin d'article
 ├── eleventy.config.js      # Assemblage : fichiers copiés tels quels, dossiers ignorés
 ├── package.json            # Eleventy et commandes npm (start, build)
 ├── styles.css              # Feuille de styles commune
+├── articles.css, articles.js # Styles et interactions des articles (sommaire, copie du lien)
 ├── site.js                 # Interactions (menu, formulaires, cookies, apparitions)
 ├── assets/                 # Images optimisées servies par le site
 ├── brand/                  # Originaux haute définition (logos, photos), non publiés
-├── robots.txt, sitemap.xml # SEO
+├── robots.txt, sitemap.njk # SEO (le sitemap liste aussi les articles publiés)
 ├── CLAUDE.md               # Règles de rédaction du site
 ├── CREDITS.md              # Crédits des photos Unsplash
 ├── design-references/      # DESIGN.md de référence (Tesla, Vercel, Stripe, Apple, SpaceX)

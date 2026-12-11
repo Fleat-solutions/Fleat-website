@@ -19,6 +19,9 @@
       <div class="footer-col">
         <h4>Ressources</h4>
         <a href="/faq">FAQ</a>
+        {%- if collections.articles.length %}
+        <a href="/articles">Articles</a>
+        {%- endif %}
         <a href="/about">À propos</a>
         <a href="/contact">Contact</a>
       </div>

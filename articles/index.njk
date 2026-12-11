@@ -1,0 +1,76 @@
+---
+layout: false
+titre: "Articles · FLEAT"
+description: "Articles de FLEAT sur la réglementation, la sécurité des sites industriels et l'usage du drone en station."
+url: "/articles"
+menu: "articles"
+pagination:
+  data: collections.articles
+  size: 1000
+  alias: liste
+permalink: "/articles/index.html"
+---
+{#- Liste des articles, construite à partir des fichiers de articles/.
+    Sans article publié, la page n'est pas produite (pagination vide).
+    Le dernier article est mis en avant ; la grille n'apparaît qu'à partir du deuxième.
+    Filtres par catégorie : à ajouter quand il y aura une dizaine d'articles. #}
+{%- set fil = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://fleat-solutions.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Articles", "item": "https://fleat-solutions.com/articles" }
+  ]
+} %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+{% include "head.njk" %}
+<script type="application/ld+json">{{ fil | jsonld | safe }}</script>
+<link rel="stylesheet" href="/theme-noir.css">
+<link rel="stylesheet" href="/articles.css">
+</head>
+<body class="theme-noir">
+{% include "en-tete.njk" %}
+<main id="contenu" tabindex="-1">
+<header class="l-head"><div class="container">
+<h1>Articles</h1>
+<p class="l-lead">Réglementation, sécurité des sites industriels et usages du drone en station.</p>
+</div></header>
+
+<div class="l-paper">
+<div class="container">
+{%- set une = liste[0] %}
+{%- set img = une.data.image | photo %}
+{%- set redacteur = auteurs[une.data.auteur] %}
+<article class="l-feat">
+<a class="l-feat-img" href="{{ une.url | sansHtml }}" tabindex="-1" aria-hidden="true"><img src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="(max-width: 900px) 100vw, 55vw" width="{{ img.width }}" height="{{ img.height }}" alt=""></a>
+<div class="l-feat-text">
+<p class="l-cat">{{ une.data.categorie }}</p>
+<h2><a href="{{ une.url | sansHtml }}">{{ une.data.titre | escape | typo | safe }}</a></h2>
+<p class="l-excerpt">{{ une.data.chapo | premierePhrase | md | typo | safe }}</p>
+<p class="l-meta">{{ redacteur.nom }} · <time datetime="{{ une.date | dateIso }}">{{ une.date | dateFr }}</time> · {{ une.templateContent | lecture(une.data.faq or []) }} min de lecture</p>
+</div>
+</article>
+
+{%- if liste.length > 1 %}
+<section class="l-all" aria-labelledby="tous">
+<h2 id="tous">Tous les articles</h2>
+<div class="l-grid">
+{%- for a in liste.slice(1) %}
+{%- set vignette = a.data.image | photo %}
+<article class="l-card"><a href="{{ a.url | sansHtml }}" tabindex="-1" aria-hidden="true"><img src="{{ vignette.src }}" srcset="{{ vignette.srcset }}" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="{{ vignette.width }}" height="{{ vignette.height }}" alt="" loading="lazy"></a>
+<p class="l-cat">{{ a.data.categorie }}</p>
+<h3><a href="{{ a.url | sansHtml }}">{{ a.data.titre | escape | typo | safe }}</a></h3>
+<p class="l-meta"><time datetime="{{ a.date | dateIso }}">{{ a.date | dateFr }}</time> · {{ a.templateContent | lecture(a.data.faq or []) }} min</p></article>
+{%- endfor %}
+</div>
+</section>
+{%- endif %}
+</div>
+</div>
+</main>
+
+{% include "pied.njk" %}
+</body>
+</html>
