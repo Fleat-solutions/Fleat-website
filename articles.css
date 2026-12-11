@@ -1,13 +1,15 @@
 /* Articles : page d'un article et liste /articles.
    En-tête sur le fond sombre du site, corps de lecture sur fond clair
-   (palette d'origine de styles.css). Chargée après theme-noir.css. */
+   (palette d'origine de styles.css). Chargée après theme-noir.css.
+   L'en-tête du site est collant : il occupe déjà sa hauteur dans la page.
+   Pas de grande marge en haut d'un bandeau pour le contourner. */
 
 .nw { white-space: nowrap; }
 
 /* ===== Page d'un article ===== */
 
 /* En-tête : sur le fond du site */
-.a-head { padding-top: clamp(108px, 11vw, 136px); padding-bottom: clamp(40px, 5vw, 64px); }
+.a-head { padding-top: clamp(40px, 5vw, 56px); padding-bottom: clamp(40px, 5vw, 64px); }
 .a-head-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
 .a-crumbs { font-size: 14px; color: var(--ink-3); }
 .a-crumbs a { color: var(--ink-3); }
@@ -79,9 +81,14 @@
 /* Brouillon : visible seulement en prévisualisation */
 .a-brouillon { display: inline-block; margin-bottom: 16px; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #f5c542; color: #111; }
 
-/* ===== Liste des articles ===== */
+/* ===== Liste des articles =====
+   Bandeau sombre : titre, puis le dernier article. Partie claire : les autres. */
 
-.l-head { padding-top: clamp(116px, 11vw, 140px); padding-bottom: clamp(36px, 4vw, 52px); }
+.l-head { padding-top: clamp(40px, 5vw, 56px); padding-bottom: clamp(56px, 7vw, 88px); }
+.l-head .l-feat { margin-top: clamp(32px, 4vw, 48px); }
+.l-head .l-feat img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 8px; }
+.l-head .l-excerpt { color: var(--ink-2); }
+.l-paper .l-all:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .l-head h1 { font-size: clamp(2.2rem, 4vw, 3.1rem); line-height: 1.08; letter-spacing: -.03em; }
 .l-lead { font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.55; color: var(--ink-2); margin-top: 14px; max-width: 56ch; }
 

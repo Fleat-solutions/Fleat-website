@@ -12,7 +12,8 @@ permalink: "/articles/index.html"
 ---
 {#- Liste des articles, construite à partir des fichiers de articles/.
     Sans article publié, la page n'est pas produite (pagination vide).
-    Le dernier article est mis en avant ; la grille n'apparaît qu'à partir du deuxième.
+    Le dernier article est mis en avant dans le bandeau sombre, sous le titre.
+    La partie claire (grille) n'apparaît qu'à partir du deuxième article.
     Filtres par catégorie : à ajouter quand il y aura une dizaine d'articles. #}
 {%- set fil = {
   "@context": "https://schema.org",
@@ -36,10 +37,7 @@ permalink: "/articles/index.html"
 <header class="l-head"><div class="container">
 <h1>Articles</h1>
 <p class="l-lead">Réglementation, sécurité des sites industriels et usages du drone en station.</p>
-</div></header>
 
-<div class="l-paper">
-<div class="container">
 {%- set une = liste[0] %}
 {%- set img = une.data.image | photo %}
 {%- set redacteur = auteurs[une.data.auteur] %}
@@ -52,8 +50,12 @@ permalink: "/articles/index.html"
 <p class="l-meta">{{ redacteur.nom }} · <time datetime="{{ une.date | dateIso }}">{{ une.date | dateFr }}</time> · {{ une.templateContent | lecture(une.data.faq or []) }} min de lecture</p>
 </div>
 </article>
+</div></header>
 
 {%- if liste.length > 1 %}
+<div class="l-paper">
+<div class="container">
+
 <section class="l-all" aria-labelledby="tous">
 <h2 id="tous">Tous les articles</h2>
 <div class="l-grid">
@@ -66,9 +68,9 @@ permalink: "/articles/index.html"
 {%- endfor %}
 </div>
 </section>
+</div>
+</div>
 {%- endif %}
-</div>
-</div>
 </main>
 
 {% include "pied.njk" %}
