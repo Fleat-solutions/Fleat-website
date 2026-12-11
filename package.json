@@ -1,0 +1,17 @@
+{
+  "name": "fleat-website",
+  "private": true,
+  "description": "Site vitrine FLEAT, assemblé par Eleventy",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve --port=8000"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "markdown-it": "14.3.3"
+  }
+}

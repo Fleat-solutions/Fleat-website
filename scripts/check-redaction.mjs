@@ -4,7 +4,7 @@ import { execSync } from 'node:child_process';
 
 const files = execSync('git ls-files', { encoding: 'utf8' })
   .split('\n')
-  .filter((f) => /\.(html|css|js|mjs|md|xml|txt|json|ya?ml)$/.test(f))
+  .filter((f) => /\.(html|njk|css|js|mjs|md|xml|txt|json|ya?ml)$/.test(f))
   .filter((f) => !/^(design-references|scraps)\//.test(f) && f !== 'CLAUDE.md');
 
 const errors = [];

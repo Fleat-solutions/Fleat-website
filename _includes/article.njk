@@ -1,0 +1,133 @@
+{#- Gabarit d'un article (articles/*.md). L'en-tête YAML de l'article fournit :
+    titre (titre affiché), titre_seo (balise <title>, sinon « titre · FLEAT »),
+    description, chapo, date, categorie, secteur (page secteur liée), image et
+    image_alt, auteur (clé de _data/auteurs.json), faq, sources, brouillon.
+    Image de partage : assets/partage/<nom du fichier>.jpg, 1200 × 630, si elle existe.
+    Le texte de l'article (Markdown) donne les parties ; chaque titre « ## »
+    reçoit une ancre et entre dans le sommaire. #}
+{%- set titre_article = titre %}
+{%- set url = page.url | sansHtml %}
+{%- set img = image | photo %}
+{%- set redacteur = auteurs[auteur] %}
+{%- set corps = content | ancres %}
+{%- set minutes = corps | lecture(faq or []) %}
+{%- set titre = titre_seo or (titre_article + " · FLEAT") %}
+{%- set partage_titre = titre_article %}
+{%- set og_type = "article" %}
+{%- set partage = page.fileSlug | imagePartage %}
+{%- if partage %}{% set partage_image = { src: partage.src, width: partage.width, height: partage.height, alt: image_alt } %}{% endif %}
+{%- set menu = "articles" %}
+{%- if brouillon %}{% set robots = "noindex, nofollow" %}{% endif %}
+{%- set ldArticle = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": titre_article,
+  "description": description,
+  "image": "https://fleat-solutions.com" + img.src,
+  "datePublished": page.date | dateIso,
+  "dateModified": (mise_a_jour or page.date) | dateIso,
+  "author": { "@type": "Person", "name": redacteur.nom, "jobTitle": redacteur.fonction },
+  "publisher": { "@type": "Organization", "name": "FLEAT", "logo": { "@type": "ImageObject", "url": "https://fleat-solutions.com/assets/fleat-logo.png" } },
+  "mainEntityOfPage": "https://fleat-solutions.com" + url
+} %}
+{%- set ldFil = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://fleat-solutions.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Articles", "item": "https://fleat-solutions.com/articles" },
+    { "@type": "ListItem", "position": 3, "name": titre_article, "item": "https://fleat-solutions.com" + url }
+  ]
+} %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+{% include "head.njk" %}
+<script type="application/ld+json">{{ ldArticle | jsonld | safe }}</script>
+<script type="application/ld+json">{{ ldFil | jsonld | safe }}</script>
+{%- if faq %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for q in faq %}{"@type":"Question","name":{{ q.question | dump | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ q.reponse | md | striptags | dump | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
+{%- endif %}
+<link rel="stylesheet" href="/theme-noir.css">
+<link rel="stylesheet" href="/articles.css">
+</head>
+<body class="theme-noir">
+{% include "en-tete.njk" %}
+<main id="contenu" tabindex="-1">
+<article>
+<header class="a-head"><div class="container a-head-grid">
+<div class="a-head-text">
+{%- if brouillon %}
+<p class="a-brouillon">Brouillon · non publié en production</p>
+{%- endif %}
+<nav class="a-crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <a href="/articles">Articles</a> <span aria-hidden="true">›</span> <span>{{ categorie }}</span></nav>
+<h1>{{ titre_article | escape | typo | safe }}</h1>
+<p class="a-chapo">{{ chapo | md | typo | safe }}</p>
+<div class="a-by">
+<span class="a-av" aria-hidden="true">{{ redacteur.initiales }}</span>
+<span><b>{{ redacteur.nom }}</b><br>{{ redacteur.fonction }}, FLEAT</span>
+</div>
+<p class="a-date"><time datetime="{{ page.date | dateIso }}">{{ page.date | dateFr }}</time> · {{ minutes }} min de lecture</p>
+</div>
+<figure class="a-cover">
+<img src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="(max-width: 900px) 100vw, 46vw" width="{{ img.width }}" height="{{ img.height }}" alt="{{ image_alt }}" fetchpriority="high">
+</figure>
+</div></header>
+
+<div class="a-paper">
+<div class="container a-grid">
+<aside class="a-side">
+<p class="a-side-title">Sommaire</p>
+<ol class="a-toc">
+{%- for partie in corps | sommaire %}
+<li><a href="#{{ partie.id }}">{{ partie.titre | typo | safe }}</a></li>
+{%- endfor %}
+{%- if faq %}
+<li><a href="#questions-frequentes">Questions fréquentes</a></li>
+{%- endif %}
+</ol>
+<p class="a-share">Partager&nbsp;: <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ ('https://fleat-solutions.com' + url) | urlencode }}" target="_blank" rel="noopener">LinkedIn</a> · <button type="button" class="a-copy" data-url="https://fleat-solutions.com{{ url }}">Copier le lien</button></p>
+</aside>
+
+<div class="a-body">
+{{ corps | typo | safe }}
+{%- if faq %}
+<h2 id="questions-frequentes">Questions fréquentes</h2>
+{%- for q in faq %}
+<h3>{{ q.question | escape | typo | safe }}</h3>
+<p>{{ q.reponse | md | typo | safe }}</p>
+{%- endfor %}
+{%- endif %}
+{%- if sources %}
+<h2 class="a-src-title" id="sources">Sources</h2>
+<ol class="a-src">
+{%- for source in sources %}
+<li>{{ source | md | typo | safe }}</li>
+{%- endfor %}
+</ol>
+{%- endif %}
+<div class="a-bio">
+<span class="a-av" aria-hidden="true">{{ redacteur.initiales }}</span>
+<div><b>{{ redacteur.nom }}</b><p>{{ redacteur.fonction }}, FLEAT. {{ redacteur.bio }}</p></div>
+</div>
+<p class="a-end">FLEAT installe des drones en station sur des sites industriels. Pour parler de votre site&nbsp;: <a href="/contact">page Contact</a>.</p>
+</div>
+</div>
+
+<section class="a-related"><div class="container">
+<h2>À lire aussi</h2>
+<div class="a-rel">
+{%- for lien in collections.articles | aLireAussi(page.url, categorie, secteur, secteurs) %}
+{%- set vignette = lien.image | photo %}
+<a href="{{ lien.url }}"><img src="{{ vignette.src }}" srcset="{{ vignette.srcset }}" sizes="(max-width: 900px) 100vw, 33vw" width="{{ vignette.width }}" height="{{ vignette.height }}" alt="" loading="lazy"><span>{{ lien.libelle }}</span><b>{{ lien.titre | escape | typo | safe }}</b></a>
+{%- endfor %}
+</div>
+</div></section>
+</div>
+</article>
+</main>
+
+{% include "pied.njk" %}
+<script src="/articles.js" defer></script>
+</body>
+</html>
