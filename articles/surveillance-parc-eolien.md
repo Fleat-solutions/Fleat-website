@@ -13,8 +13,8 @@ brouillon: true
 faq:
   - question: "Le drone peut-il voler par vent fort ?"
     reponse: "Jusqu'à 12 m/s. Au-delà, il reste dans sa station. La console affiche les conditions de vol à la station : l'opérateur sait avant de lancer un vol si le drone peut partir."
-  - question: "Le drone part-il si la liaison du parc est coupée ?"
-    reponse: "Oui, si la station a sa propre liaison 4G. Elle ne passe alors pas par la liaison du parc, et l'image arrive quand même au poste de sécurité."
+  - question: "Le drone part-il si le parc perd sa liaison ou son courant ?"
+    reponse: "Oui. Avec sa propre liaison 4G, la station ne passe pas par celle du parc. Sans courant, elle tient plus de 4 heures sur sa batterie de secours, mais ne recharge plus le drone : il vole avec la charge qu'il a."
   - question: "Une station suffit-elle pour tout un parc ?"
     reponse: "Cela dépend de l'écart entre les éoliennes. À 8 m/s, une charge permet une ronde d'environ 10 km, arrêts compris. Un parc plus étendu demande plusieurs vols ou une seconde station."
 sources:
@@ -68,7 +68,7 @@ Il n'a pas besoin de s'approcher des pales. Il s'arrête à distance et filme au
 
 L'image arrive en direct dans la console de l'exploitant, dans celle de FLEAT ou chez un télésurveilleur. La personne qui la regarde décide de la suite : prévenir la gendarmerie ou les pompiers, envoyer quelqu'un, ou classer l'alarme.
 
-Avec sa propre liaison 4G, la station ne passe pas par celle du parc. Quand la liaison du parc tombe, comme à Joncels ou au Mené, le drone peut encore partir et envoyer son image.
+Avec sa propre liaison 4G, la station ne passe pas par celle du parc. Quand la liaison du parc tombe, comme à Joncels ou au Mené, le drone peut encore partir et envoyer son image. Si le courant est coupé, la station tient plus de 4 heures sur sa batterie de secours (donnée du fabricant, mesurée à 25 °C). Pendant ce temps, elle ne recharge plus le drone : il vole avec la charge qu'il a.
 
 Entre deux alarmes, il fait des rondes de nuit d'un pied de mât à l'autre, en passant par les postes de livraison. Ses autres usages sur ces sites sont décrits sur la page [Parcs éoliens et solaires](/surveillance-drone-energie).
 
