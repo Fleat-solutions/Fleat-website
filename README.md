@@ -67,7 +67,7 @@ faq:
   - question: "…"
     reponse: "…"
 sources:
-  - "Éditeur, « [Titre du document](https://…) », mois année."
+  - "Éditeur, « Titre du document », mois année."
 ---
 
 ## Première partie
@@ -79,6 +79,7 @@ Texte en Markdown.
 - `secteur` : page secteur proposée en fin d'article.
 - `auteur` : clé de `_data/auteurs.json` (nom, fonction, phrase de présentation, initiales).
 - `faq` et `sources` : facultatifs. Les questions alimentent aussi le balisage FAQ pour Google.
+- `sources` : texte seul, sans lien (le lecteur reste sur le site). Donner de quoi retrouver le document : titre, numéro d'article ou de fiche ARIA. Le build refuse une source qui contient un lien.
 - Image de partage (LinkedIn) : `assets/partage/<nom-du-fichier>.jpg`, en 1200×630. Sans elle, l'image de partage du site est utilisée.
 - Chaque `##` devient une entrée du sommaire. La durée de lecture est calculée.
 
