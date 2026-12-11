@@ -1,0 +1,55 @@
+{#- Début du <head>, commun à toutes les pages.
+    Données de la page (en-tête YAML du fichier) :
+      titre, description : balises <title> et description, reprises pour le partage ;
+      url : adresse de la page (/solution, / pour l'accueil). Sans url, pas de
+            balises de partage ni d'adresse canonique (page 404) ;
+      robots : "noindex, follow" pour une page à ne pas indexer ;
+      partage_titre, partage_description : texte de partage s'il diffère ;
+      og_type : "article" pour un article (sinon "website") ;
+      partage_image : { src, width, height, alt } pour une image de partage propre ;
+      styles : feuilles propres à la page, chargées avant styles.css.
+    La page ajoute ensuite ses propres données structurées et styles, puis theme-noir.css. #}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ titre }}</title>
+<meta name="description" content="{{ description }}">
+{%- if url %}
+<link rel="canonical" href="https://fleat-solutions.com{{ url }}">
+<meta property="og:type" content="{{ og_type or 'website' }}">
+<meta property="og:site_name" content="FLEAT">
+<meta property="og:title" content="{{ partage_titre or titre }}">
+<meta property="og:description" content="{{ partage_description or description }}">
+<meta property="og:url" content="https://fleat-solutions.com{{ url }}">
+<meta property="og:locale" content="fr_FR">
+{%- if partage_image %}
+<meta property="og:image" content="https://fleat-solutions.com{{ partage_image.src }}">
+<meta property="og:image:width" content="{{ partage_image.width }}">
+<meta property="og:image:height" content="{{ partage_image.height }}">
+<meta property="og:image:alt" content="{{ partage_image.alt }}">
+{%- else %}
+<meta property="og:image" content="https://fleat-solutions.com/assets/og-fleat.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo FLEAT">
+{%- endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ partage_titre or titre }}">
+<meta name="twitter:description" content="{{ partage_description or description }}">
+<meta name="twitter:image" content="https://fleat-solutions.com{{ partage_image.src if partage_image else '/assets/og-fleat.jpg' }}">
+{%- endif %}
+<meta name="robots" content="{{ robots or 'index, follow' }}">
+<meta name="author" content="FLEAT">
+{%- if not robots %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"FLEAT","url":"https://fleat-solutions.com","logo":"https://fleat-solutions.com/assets/fleat-logo.png","description":"Rondes de surveillance automatisées par drone en station autonome, pour sites industriels, logistiques et infrastructures critiques.","contactPoint":{"@type":"ContactPoint","email":"contact@fleat-solutions.com","contactType":"customer service","areaServed":"FR","availableLanguage":"French"}}</script>
+{%- endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#08090a">
+{%- for feuille in styles %}
+<link rel="stylesheet" href="/{{ feuille }}">
+{%- endfor %}
+<link rel="stylesheet" href="/styles.css">

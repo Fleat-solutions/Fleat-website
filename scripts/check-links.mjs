@@ -1,10 +1,16 @@
 // Vérifie les liens internes des pages HTML : fichier cible présent et ancre (#id) existante.
 // Les pages sont servies sans extension (cleanUrls) : /solution correspond à solution.html, / à index.html.
+// Contrôle le site produit par Eleventy : node scripts/check-links.mjs _site
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
-import { join, dirname, normalize } from 'node:path';
+import { join, dirname, normalize, resolve } from 'node:path';
 
-const root = process.cwd();
-const pages = readdirSync(root).filter((f) => f.endsWith('.html'));
+const root = resolve(process.argv[2] ?? '_site');
+if (!existsSync(root)) {
+  console.error(`Dossier ${root} absent : lancer d'abord npm run build.`);
+  process.exit(1);
+}
+const pages = readdirSync(root, { recursive: true })
+  .filter((f) => f.endsWith('.html') && !f.startsWith('assets'));
 const ids = new Map();
 
 function idsOf(file) {

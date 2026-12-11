@@ -1,0 +1,8 @@
+[
+  { "url": "/surveillance-drone-recyclage", "titre": "Recyclage et déchetteries : surveillance par drone", "image": "acierie-ferraille" },
+  { "url": "/surveillance-drone-energie", "titre": "Parcs éoliens et solaires : surveillance par drone", "image": "eolienne-brouillard" },
+  { "url": "/surveillance-drone-industrie", "titre": "Surveillance de sites industriels par drone", "image": "site-industriel-nuit" },
+  { "url": "/surveillance-drone-logistique", "titre": "Surveillance de plateformes logistiques par drone", "image": "remorques-parking-poids-lourds" },
+  { "url": "/surveillance-drone-data-center", "titre": "Data centers : vidéosurveillance et levée de doute par drone", "image": "batiment-technique" },
+  { "url": "/surveillance-drone-chantier", "titre": "Surveillance de chantier par drone", "image": "chantier-voirie" }
+]

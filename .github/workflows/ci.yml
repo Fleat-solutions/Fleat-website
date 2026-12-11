@@ -47,12 +47,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - name: Règles de rédaction (CLAUDE.md)
         run: node scripts/check-redaction.mjs
+      # Le site est assemblé par Eleventy : les contrôles suivants portent sur le site produit.
+      - name: Assemblage du site (Eleventy)
+        run: npm ci && npm run build
       - name: Liens internes et ancres
-        run: node scripts/check-links.mjs
+        run: node scripts/check-links.mjs _site
       - name: Validation HTML
-        run: npx --yes html-validate@9 ./*.html
+        run: npx --yes html-validate@9 "_site/**/*.html"
 
   # Contrôle final exigé par les règles de l'organisation avant toute fusion.
   # Vert seulement si les contrôles précédents ont réussi.

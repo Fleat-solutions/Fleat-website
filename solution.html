@@ -1,37 +1,14 @@
+---
+titre: "Surveillance par drone : comment ça fonctionne · FLEAT"
+description: "Station de drones installée sur site, rondes programmées, levée de doute sur alerte et suivi en direct depuis votre PC sécurité."
+url: "/solution"
+styles: ["fcc-demo.css"]
+menu: "solution"
+---
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Surveillance par drone : comment ça fonctionne · FLEAT</title>
-<meta name="description" content="Station de drones installée sur site, rondes programmées, levée de doute sur alerte et suivi en direct depuis votre PC sécurité.">
-<link rel="canonical" href="https://fleat-solutions.com/solution">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="FLEAT">
-<meta property="og:title" content="Surveillance par drone : comment ça fonctionne · FLEAT">
-<meta property="og:description" content="Station de drones installée sur site, rondes programmées, levée de doute sur alerte et suivi en direct depuis votre PC sécurité.">
-<meta property="og:url" content="https://fleat-solutions.com/solution">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:image" content="https://fleat-solutions.com/assets/og-fleat.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo FLEAT">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Surveillance par drone : comment ça fonctionne · FLEAT">
-<meta name="twitter:description" content="Station de drones installée sur site, rondes programmées, levée de doute sur alerte et suivi en direct depuis votre PC sécurité.">
-<meta name="twitter:image" content="https://fleat-solutions.com/assets/og-fleat.jpg">
-<meta name="robots" content="index, follow">
-<meta name="author" content="FLEAT">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"FLEAT","url":"https://fleat-solutions.com","logo":"https://fleat-solutions.com/assets/fleat-logo.png","description":"Rondes de surveillance automatisées par drone en station autonome, pour sites industriels, logistiques et infrastructures critiques.","contactPoint":{"@type":"ContactPoint","email":"contact@fleat-solutions.com","contactType":"customer service","areaServed":"FR","availableLanguage":"French"}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="fcc-demo.css">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#08090a">
-<link rel="stylesheet" href="styles.css">
+{% include "head.njk" %}
 <style>
 a{color:var(--accent)}a:hover{color:var(--accent-600)}
 .kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,32px);margin-top:48px}
@@ -93,41 +70,10 @@ a.kit-shot-link{color:inherit}a.kit-shot-link:hover{text-decoration:underline;te
 .limits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,22px);margin-top:48px}
 @media(max-width:860px){.limits{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="theme-noir.css">
+<link rel="stylesheet" href="/theme-noir.css">
 </head>
 <body class="theme-noir">
-<a class="skip-link" href="#contenu">Aller au contenu</a>
-<header class="site-header">
-<div class="container header-inner">
-<a class="brand" href="/" aria-label="FLEAT · accueil"><img class="brand-logo" src="assets/fleat-logo-blanc.png" alt="fleat · accueil"></a>
-<nav class="nav-main" aria-label="Navigation principale">
-<a class="active" href="/solution">Solution</a>
-<a href="/cas-usage">Cas d'usage</a>
-<a href="/secteurs">Secteurs</a>
-<a href="/integrations">Intégrations</a>
-<a href="/faq">FAQ</a>
-<a href="/about">À propos</a>
-</nav>
-<div class="header-cta">
-<a class="btn btn-ghost" href="/rappel">Être rappelé</a>
-<a class="btn btn-primary" href="/contact">Étudier mon site</a>
-</div>
-<button type="button" class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile"><span></span></button>
-</div>
-<div class="mobile-menu" id="menu-mobile">
-<a class="m-link active" href="/solution">Solution</a>
-<a class="m-link" href="/cas-usage">Cas d'usage</a>
-<a class="m-link" href="/secteurs">Secteurs</a>
-<a class="m-link" href="/integrations">Intégrations</a>
-<a class="m-link" href="/faq">FAQ</a>
-<a class="m-link" href="/about">À propos</a>
-<a class="m-link" href="/contact">Contact</a>
-<div class="m-cta">
-<a class="btn btn-ghost btn-block" href="/rappel">Être rappelé</a>
-<a class="btn btn-primary btn-block" href="/contact">Étudier mon site</a>
-</div>
-</div>
-</header>
+{% include "en-tete.njk" %}
 <main id="contenu" tabindex="-1">
 <section class="hero" data-screen-label="Hero">
 <div class="hero-photo" aria-hidden="true"><img src="assets/photos/acierie-nuit-1600.webp" width="1600" height="1063" srcset="assets/photos/acierie-nuit-640.webp 640w, assets/photos/acierie-nuit-1024.webp 1024w, assets/photos/acierie-nuit-1600.webp 1600w" sizes="100vw" alt="" loading="eager" fetchpriority="high"></div>
@@ -151,7 +97,7 @@ a.kit-shot-link{color:inherit}a.kit-shot-link:hover{text-decoration:underline;te
 <div class="kit m-rail" data-scroll-fade>
 <div class="kit-item reveal">
 <div class="kit-shot"><video class="kit-video" width="640" height="480" muted loop playsinline preload="none" poster="assets/station-fleat-poster.webp" data-autoplay aria-label="Animation : la station FLEAT ouvre son capot, le drone décolle pour sa mission puis revient se poser et recharger."><source src="assets/station-fleat.mp4" type="video/mp4"></video></div>
-<div><h3>La station</h3><ul><li>Abrite le drone entre deux vols.</li><li>Recharge automatique, sans intervention.</li><li>Posée et raccordée sur votre site.</li></ul></div>
+<div><h3>La station</h3><ul><li>Abrite le drone entre deux vols.</li><li>Recharge automatique, ou changement de batterie en option.</li><li>Posée et raccordée sur votre site.</li></ul></div>
 </div>
 <div class="kit-item reveal" data-d="1">
 <div class="kit-shot"><video class="kit-video" width="640" height="480" muted loop playsinline preload="none" poster="assets/drone-fleat-poster.webp" data-autoplay aria-label="Animation : le drone FLEAT en vol stationnaire, vu en caméra visible de jour, en caméra thermique, puis de nuit. Fiche technique : caméra thermique 640 × 512, télémètre laser 1 800 m, jusqu'à 54 min d'autonomie, vent 12 m/s, IP55."><source src="assets/drone-fleat.mp4" type="video/mp4"></video></div>
@@ -391,7 +337,7 @@ a.kit-shot-link{color:inherit}a.kit-shot-link:hover{text-decoration:underline;te
 
 <section class="section sol-sec" id="roles" data-screen-label="Rôles">
 <div class="container">
-<div class="section-head reveal"><h2 class="h2">Vous gardez la décision. Nous portons le déploiement.</h2></div>
+<div class="section-head reveal"><h2 class="h2">Vous gardez la décision. Nous prenons en charge le déploiement.</h2></div>
 <div class="roles" data-tabs>
 <div class="card reveal" data-tab="FLEAT">
 <span class="step-num">FLEAT</span>
@@ -423,8 +369,8 @@ a.kit-shot-link{color:inherit}a.kit-shot-link:hover{text-decoration:underline;te
 <div class="grid g-2" style="align-items:center; gap:clamp(32px,5vw,64px);">
 <div class="reveal">
 <h2 class="h2">Connecté à ce que vous avez déjà.</h2>
-<p class="lead mt-s">FLEAT s'intègre progressivement aux systèmes de sécurité en place, selon vos besoins.</p>
-<p class="muted mt-s">Chaque connexion est étudiée et déployée par étapes, en fonction de votre environnement.</p>
+<p class="lead mt-s">FLEAT se connecte par étapes aux systèmes de sécurité en place.</p>
+<p class="muted mt-s">Chaque connexion est étudiée selon votre environnement et vos besoins.</p>
 <div class="cta-row" style="margin-top:26px;"><a class="btn-link" href="/integrations">Détail des intégrations <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div>
 <ul class="reveal intg-list" data-d="1">
@@ -465,52 +411,7 @@ a.kit-shot-link{color:inherit}a.kit-shot-link:hover{text-decoration:underline;te
 </section>
 </main>
 
-<footer class="site-footer">
-<div class="container">
-<div class="footer-top">
-<div class="footer-brand">
-<a class="brand" href="/" aria-label="FLEAT · accueil"><img class="brand-logo" src="assets/fleat-logo-blanc.png" alt="fleat"></a>
-<p>L'autonomie sous contrôle · technologies de supervision autonome pour sites physiques.</p>
-</div>
-<div class="footer-col">
-<h4>Produit</h4>
-<a href="/solution">Solution</a>
-<a href="/cas-usage">Cas d'usage</a>
-<a href="/integrations">Intégrations</a>
-<a href="/secteurs">Secteurs</a>
-</div>
-<div class="footer-col">
-<h4>Ressources</h4>
-<a href="/faq">FAQ</a>
-<a href="/about">À propos</a>
-<a href="/contact">Contact</a>
-</div>
-<div class="footer-col">
-<h4>Contact</h4>
-<a href="mailto:contact@fleat-solutions.com">contact@fleat-solutions.com</a>
-<a href="/rappel">Être rappelé</a>
-</div>
-</div>
-<div class="footer-bottom">
-<span>© <span data-year>2026</span> FLEAT. Tous droits réservés.</span>
-<span class="f-legal">
-<a href="/mentions-legales">Mentions légales</a>
-<a href="/confidentialite">Politique de confidentialité</a>
-<button type="button" class="f-cookies">Cookies</button>
-</span>
-</div>
-</div>
-</footer>
-
-<div id="cookie-banner" role="dialog" aria-label="Gestion des cookies">
-<p class="ck-text">Nous utilisons des cookies de mesure d'audience pour améliorer votre expérience. <a href="/confidentialite">En savoir plus</a>.</p>
-<div class="ck-actions">
-<button type="button" id="cookie-refuse" class="ck-btn ck-refuse">Refuser</button>
-<button type="button" id="cookie-accept" class="ck-btn ck-accept">Accepter</button>
-</div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/motion@14.0.0/dist/motion.js"></script>
-<script src="site.js"></script>
+{% include "pied.njk" %}
 <script src="fcc-demo.js"></script>
 </body>
 </html>
