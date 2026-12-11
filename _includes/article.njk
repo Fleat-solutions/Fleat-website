@@ -108,7 +108,7 @@
 {%- endif %}
 <div class="a-bio">
 <span class="a-av" aria-hidden="true">{{ redacteur.initiales }}</span>
-<div><b>{{ redacteur.nom }}</b><p>{{ redacteur.fonction }}, FLEAT. {{ redacteur.bio }}</p></div>
+<div><b>{{ redacteur.nom }}</b><p>{{ redacteur.fonction }}, FLEAT.{% if redacteur.bio %} {{ redacteur.bio }}{% endif %}</p></div>
 </div>
 <p class="a-end">FLEAT installe des drones en station sur des sites industriels. Pour parler de votre site&nbsp;: <a href="/contact">page Contact</a>.</p>
 </div>
