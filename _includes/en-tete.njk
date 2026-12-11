@@ -1,0 +1,36 @@
+{#- En-tête de toutes les pages : lien d'évitement, menu principal, menu mobile.
+    La page indique son entrée de menu dans son en-tête YAML (menu: secteurs). #}
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="FLEAT · accueil">
+      <img class="brand-logo" src="/assets/fleat-logo-blanc.png" alt="fleat · accueil">
+    </a>
+    <nav class="nav-main" aria-label="Navigation principale">
+      <a href="/solution"{% if menu == "solution" %} class="active"{% endif %}>Solution</a>
+      <a href="/cas-usage"{% if menu == "cas-usage" %} class="active"{% endif %}>Cas d'usage</a>
+      <a href="/secteurs"{% if menu == "secteurs" %} class="active"{% endif %}>Secteurs</a>
+      <a href="/integrations"{% if menu == "integrations" %} class="active"{% endif %}>Intégrations</a>
+      <a href="/faq"{% if menu == "faq" %} class="active"{% endif %}>FAQ</a>
+      <a href="/about"{% if menu == "about" %} class="active"{% endif %}>À propos</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-ghost" href="/rappel">Être rappelé</a>
+      <a class="btn btn-primary" href="/contact">Étudier mon site</a>
+    </div>
+    <button type="button" class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile"><span></span></button>
+  </div>
+  <div class="mobile-menu" id="menu-mobile">
+    <a class="m-link{% if menu == "solution" %} active{% endif %}" href="/solution">Solution</a>
+    <a class="m-link{% if menu == "cas-usage" %} active{% endif %}" href="/cas-usage">Cas d'usage</a>
+    <a class="m-link{% if menu == "secteurs" %} active{% endif %}" href="/secteurs">Secteurs</a>
+    <a class="m-link{% if menu == "integrations" %} active{% endif %}" href="/integrations">Intégrations</a>
+    <a class="m-link{% if menu == "faq" %} active{% endif %}" href="/faq">FAQ</a>
+    <a class="m-link{% if menu == "about" %} active{% endif %}" href="/about">À propos</a>
+    <a class="m-link{% if menu == "contact" %} active{% endif %}" href="/contact">Contact</a>
+    <div class="m-cta">
+      <a class="btn btn-ghost btn-block" href="/rappel">Être rappelé</a>
+      <a class="btn btn-primary btn-block" href="/contact">Étudier mon site</a>
+    </div>
+  </div>
+</header>

@@ -13,3 +13,7 @@ fleat-site-vitrine/
 # Motion design : dépendances et rendus générés
 motion/node_modules/
 motion/out/
+
+# Eleventy : dépendances et site produit (reconstruit par Vercel à chaque déploiement)
+node_modules/
+_site/
