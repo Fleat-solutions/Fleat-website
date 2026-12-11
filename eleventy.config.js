@@ -104,6 +104,10 @@ export default function (eleventyConfig) {
   // Brouillons : retirés du site (et de la liste) hors prévisualisation.
   eleventyConfig.addPreprocessor('brouillons', 'md,njk,html', (data, contenu) => {
     if (data.brouillon && !afficherBrouillons) return false;
+    // Sources d'un article : texte seul, sans lien (le lecteur reste sur le site).
+    if ((data.sources ?? []).some((source) => /\]\(|https?:\/\//.test(source))) {
+      throw new Error(`${data.page.inputPath} : une source contient un lien. Les sources s'écrivent sans lien.`);
+    }
     // Un article publié ne doit garder aucun texte à remplacer.
     if (!data.brouillon && data.page.inputPath.includes('/articles/')) {
       const auteur = JSON.stringify(data.auteurs?.[data.auteur] ?? '');
